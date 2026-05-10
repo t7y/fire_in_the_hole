@@ -1,0 +1,10 @@
+{
+  "name": "boom-builder-popper-playground",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone browser prototype for a toy-like boom popper physics playground.",
+  "scripts": {
+    "serve": "python3 -m http.server 5173",
+    "check": "node --check src/main.js"
+  }
+}

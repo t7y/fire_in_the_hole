@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boom Builder Popper Playground</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <canvas id="gameCanvas" aria-label="Boom Builder Popper Playground game view"></canvas>
+
+    <div id="screenRoot" class="screen-root">
+      <section id="mainMenu" class="panel screen active">
+        <p class="eyebrow">Toy Physics Playground</p>
+        <h1>Boom Builder<br />Popper Playground</h1>
+        <p class="parent-note">
+          A colorful physics playground about knocking down toy blocks with cartoon poppers.
+          No people, animals, realistic weapons, or in-game purchases.
+        </p>
+        <div class="button-row">
+          <button data-action="open-levels" class="primary">Play</button>
+          <button data-action="open-cosmetics">Cosmetics</button>
+          <button data-action="open-settings">Settings</button>
+        </div>
+      </section>
+
+      <section id="levelSelect" class="panel screen">
+        <p class="eyebrow">Choose A Challenge</p>
+        <h2>Level Select</h2>
+        <div id="levelCards" class="card-grid"></div>
+        <div class="button-row">
+          <button data-action="open-menu">Back</button>
+        </div>
+      </section>
+
+      <section id="cosmeticsScreen" class="panel screen">
+        <p class="eyebrow">Spend Stars On Silly Looks</p>
+        <h2>Cosmetics</h2>
+        <p id="starWallet" class="status-line"></p>
+        <h3>Popper Skins</h3>
+        <div id="skinCards" class="card-grid compact"></div>
+        <h3>Trail Effects</h3>
+        <div id="trailCards" class="card-grid compact"></div>
+        <div class="button-row">
+          <button data-action="open-menu">Back</button>
+        </div>
+      </section>
+
+      <section id="settingsScreen" class="panel screen">
+        <p class="eyebrow">Comfort Controls</p>
+        <h2>Settings</h2>
+        <label>
+          Mouse Sensitivity
+          <input id="mouseSensitivity" type="range" min="0.2" max="2" step="0.1" />
+        </label>
+        <label>
+          Music Volume
+          <input id="musicVolume" type="range" min="0" max="1" step="0.05" />
+        </label>
+        <label>
+          Sound Effects Volume
+          <input id="sfxVolume" type="range" min="0" max="1" step="0.05" />
+        </label>
+        <label class="check-line">
+          <input id="reducedMotion" type="checkbox" />
+          Reduced motion
+        </label>
+        <label class="check-line">
+          <input id="cameraShake" type="checkbox" />
+          Camera shake
+        </label>
+        <div class="button-row">
+          <button data-action="back-from-settings">Back</button>
+        </div>
+      </section>
+
+      <section id="pauseMenu" class="panel screen">
+        <p class="eyebrow">Paused</p>
+        <h2>Take A Breather</h2>
+        <div class="button-row vertical">
+          <button data-action="resume-game" class="primary">Resume</button>
+          <button data-action="restart-level">Restart</button>
+          <button data-action="open-settings">Settings</button>
+          <button data-action="quit-level">Quit</button>
+        </div>
+      </section>
+
+      <section id="resultsScreen" class="panel screen">
+        <p class="eyebrow">Round Complete</p>
+        <h2 id="resultsTitle">Nice Popping!</h2>
+        <p id="resultsSummary" class="status-line"></p>
+        <div id="earnedStars" class="stars"></div>
+        <div class="button-row">
+          <button data-action="restart-level">Replay</button>
+          <button data-action="next-level" class="primary">Next</button>
+          <button data-action="open-levels">Levels</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="hud" class="hud" hidden>
+      <div class="hud-card">
+        <span>Poppers</span>
+        <strong id="hudPoppers">0</strong>
+      </div>
+      <div class="hud-card">
+        <span>Score</span>
+        <strong id="hudScore">0</strong>
+      </div>
+      <div class="hud-card wide">
+        <span id="hudObjectiveLabel">Objective</span>
+        <strong id="hudObjective">0%</strong>
+        <div class="meter"><i id="objectiveMeter"></i></div>
+      </div>
+      <div class="hud-card">
+        <span>Combo</span>
+        <strong id="hudCombo">x1</strong>
+      </div>
+      <div class="hud-card wide">
+        <span>Throw Power</span>
+        <div class="meter"><i id="chargeMeter"></i></div>
+      </div>
+      <div class="help-strip">WASD move · Mouse look · Hold click throw · Space jump · Shift sprint · Esc pause</div>
+    </div>
+
+    <div id="crosshair" class="crosshair" hidden>+</div>
+    <div id="toast" class="toast" hidden></div>
+
+    <script defer src="src/main.js"></script>
+  </body>
+</html>
